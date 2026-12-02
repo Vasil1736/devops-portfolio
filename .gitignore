@@ -1,0 +1,11 @@
+# Тимчасові файли
+backup.log
+__pycache__/
+*.pyc
+
+# Системні файли Windows
+Thumbs.db
+Desktop.ini
+
+# Файли редакторів
+.vscode/
