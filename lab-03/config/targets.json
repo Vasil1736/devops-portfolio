@@ -1,0 +1,39 @@
+{
+  "targets": [
+    {
+      "name": "Google",
+      "url": "https://www.google.com",
+      "expected_status": 200,
+      "timeout": 5,
+      "max_response_time": 2
+    },
+    {
+      "name": "DNS Error",
+      "url": "https://this-domain-does-not-exist-123456789.com",
+      "expected_status": 200,
+      "timeout": 5,
+      "max_response_time": 2
+    },
+    {
+      "name": "Connection Refused",
+      "url": "http://127.0.0.1:1",
+      "expected_status": 200,
+      "timeout": 3,
+      "max_response_time": 2
+    },
+    {
+      "name": "Certificate Error",
+      "url": "https://expired.badssl.com",
+      "expected_status": 200,
+      "timeout": 5,
+      "max_response_time": 2
+    },
+    {
+      "name": "Unexpected Status",
+      "url": "https://httpbin.org/status/418",
+      "expected_status": 200,
+      "timeout": 5,
+      "max_response_time": 2
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+#!/usr/bin/env bash
+
+set -euo pipefail
+
+ROOT="$(git rev-parse --show-toplevel)"
+cd "$ROOT"
+
+echo "Запуск тестів перед відправленням змін..."
+
+if ! py -m unittest discover -s lab-03/tests -v; then
+    echo "Помилка: тести не пройдено. Push скасовано."
+    exit 1
+fi
+
+echo "Усі тести пройдено. Push дозволено."
+exit 0
