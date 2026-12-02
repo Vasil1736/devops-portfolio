@@ -1,0 +1,35 @@
+#!/usr/bin/env bash
+
+set -euo pipefail
+
+SHELLCHECK="/c/Users/user/AppData/Local/Microsoft/WinGet/Packages/koalaman.shellcheck_Microsoft.Winget.Source_8wekyb3d8bbwe/shellcheck.exe"
+
+ROOT="$(git rev-parse --show-toplevel)"
+cd "$ROOT"
+
+FAILED=0
+
+while IFS= read -r -d '' FILE; do
+    case "$FILE" in
+        *.sh)
+            echo "Перевірка Bash: $FILE"
+            if ! git show ":$FILE" | "$SHELLCHECK" -s bash -; then
+                FAILED=1
+            fi
+            ;;
+        *.py)
+            echo "Перевірка Python: $FILE"
+            if ! git show ":$FILE" | py -m ruff check --stdin-filename "$FILE" -; then
+                FAILED=1
+            fi
+            ;;
+    esac
+done < <(git diff --cached --name-only --diff-filter=ACMR -z)
+
+if [[ "$FAILED" -ne 0 ]]; then
+    echo "Помилка: перевірка файлів не пройдена."
+    exit 1
+fi
+
+echo "Усі перевірки пройдено."
+exit 0
