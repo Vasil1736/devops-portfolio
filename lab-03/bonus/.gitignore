@@ -1,0 +1,12 @@
+
+# Python cache
+__pycache__/
+*.pyc
+
+# Temporary reports and logs
+report.txt
+monitor.log
+
+# Temporary test directories
+test-files/
+python-test/
